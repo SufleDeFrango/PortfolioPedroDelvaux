@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OFFICE RUN — Pixel Runner</title>
+<link rel="stylesheet" href="game.css">
+
+</head>
+<body>
+<main>
+<header>
+ <div><h1>OFFICE RUN<span style="color:#f0d38b">.</span></h1></div>
+ <div class="stats">PONTUAÇÃO<br><strong id="score">00000</strong><br>RECORDE <span id="best">00000</span></div>
+</header>
+<div class="stage">
+ <canvas id="game" width="960" height="320" aria-label="Office Run, jogo de corrida em pixel art"></canvas>
+ <div class="overlay" id="overlay">
+  <div class="kicker">OFFICE RUN · PRESS START</div>
+  <h2 id="overlayTitle">Me ajude a fazer entregas.</h2>
+  <p id="overlayText">Pule os computadores e abaixe-se para passar sob as luminárias.</p>
+  <button id="start">COMEÇAR</button>
+ </div>
+</div>
+<div class="mobile"><button id="jumpBtn">↑ PULAR</button><button id="duckBtn">↓ AGACHAR</button></div>
+</main>
+<script src="game.js" defer></script>
+</body>
+</html>
