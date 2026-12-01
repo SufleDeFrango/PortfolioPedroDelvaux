@@ -1,13 +1,13 @@
 (()=>{
 'use strict';
-const SPRITE_DATA={idle:'../../imagens/extraidas/imagem-018.png',walk:'../../imagens/extraidas/imagem-019.png',run:'../../imagens/extraidas/imagem-020.png',jump:'../../imagens/extraidas/imagem-021.png',fall:'../../imagens/extraidas/imagem-022.png',roll:'../../imagens/extraidas/imagem-023.png'};
-const BACKGROUND_DATA='../../imagens/extraidas/imagem-024.webp';
+const SPRITE_DATA={idle:'../../imagens/imagem-018.png',walk:'../../imagens/imagem-019.png',run:'../../imagens/imagem-020.png',jump:'../../imagens/imagem-021.png',fall:'../../imagens/imagem-022.png',roll:'../../imagens/imagem-023.png'};
+const BACKGROUND_DATA='../../imagens/imagem-024.webp';
 const OBSTACLE_DATA={
-computer:"../../imagens/extraidas/imagem-025.png",
-lampCyan:"../../imagens/extraidas/imagem-026.png",
-lampGreen:"../../imagens/extraidas/imagem-027.png",
-lampWhite:"../../imagens/extraidas/imagem-028.png",
-lampRed:"../../imagens/extraidas/imagem-029.png"
+computer:"../../imagens/imagem-025.png",
+lampCyan:"../../imagens/imagem-026.png",
+lampGreen:"../../imagens/imagem-027.png",
+lampWhite:"../../imagens/imagem-028.png",
+lampRed:"../../imagens/imagem-029.png"
 };
 const $=id=>document.getElementById(id);
 const canvas=$('game'),ctx=canvas.getContext('2d',{alpha:false});
