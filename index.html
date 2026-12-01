@@ -1,29 +1,1216 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OFFICE RUN — Pixel Runner</title>
-<link rel="stylesheet" href="game.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio Pedro Delvaux</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- Google Fonts pixelated retro fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tahoma', 'MS Sans Serif', 'Arial', sans-serif;
+            user-select: none;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            background-color: #000;
+        }
 
+        * {
+            font-family: 'Tahoma', 'MS Sans Serif', 'Arial', sans-serif;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Tahoma', 'MS Sans Serif', 'Arial', sans-serif;
+        }
+
+        button, input, select, textarea {
+            font-family: 'Tahoma', 'MS Sans Serif', 'Arial', sans-serif;
+        }
+
+        /* Pixel Title font */
+        .pixel-title {
+            font-family: 'VT323', monospace;
+            text-shadow: 4px 4px 0px #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+        }
+
+        /* Classic Win98 Bevel Effects */
+        .win98-box {
+            background: #c0c0c0;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #404040;
+            border-bottom: 2px solid #404040;
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .win98-button {
+            background: #c0c0c0;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #404040;
+            border-bottom: 2px solid #404040;
+            font-size: 13px;
+            font-weight: bold;
+            color: black;
+            outline: none;
+        }
+
+        .win98-button:active, .win98-button.active {
+            border-top: 2px solid #404040;
+            border-left: 2px solid #404040;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+            padding-top: 1px;
+            padding-left: 1px;
+        }
+
+        .win98-inset {
+            background: #ffffff;
+            border-top: 2px solid #808080;
+            border-left: 2px solid #808080;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+        }
+
+        /* Botão de fechar em vermelho para chamar atenção */
+        .close-page-button {
+            background: #d00000;
+            color: #ffffff;
+            border-top: 2px solid #ff7777;
+            border-left: 2px solid #ff7777;
+            border-right: 2px solid #650000;
+            border-bottom: 2px solid #650000;
+        }
+        .close-page-button:hover {
+            background: #a80000;
+        }
+        .close-page-button:active {
+            border-top: 2px solid #650000;
+            border-left: 2px solid #650000;
+            border-right: 2px solid #ff7777;
+            border-bottom: 2px solid #ff7777;
+        }
+
+        /* Desktop icon hover */
+        .retro-icon-btn {
+            transition: transform 0.15s ease-in-out;
+        }
+        .retro-icon-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+        }
+        .icon-label { text-shadow: 1px 1px 0 #000, 0 2px 8px rgba(0,0,0,0.9); }
+        .script-title {
+            font-family: 'Pinyon Script', cursive;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.55), 0 8px 24px rgba(0,0,0,0.45);
+        }
+
+        /* CRT Overlay Effect for Video Page */
+        .crt-overlay::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 10;
+            background-size: 100% 3px, 6px 100%;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 14px;
+            height: 14px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #dfdfdf;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c0c0c0;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #404040;
+            border-bottom: 2px solid #404040;
+        }
+
+        /* Mobile: scrollbar menor */
+        @media (max-width: 640px) {
+            ::-webkit-scrollbar { width: 6px; height: 6px; }
+        }
+
+        /* Page view transitions */
+        .page-view {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+        .page-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.98);
+            display: none !important;
+        }
+    
+        .pixel-img { image-rendering: pixelated; }
+    
+        /* Página Design: ocupa a metade esquerda e deixa a arte do fundo livre à direita */
+        .design-layout {
+            width: min(calc(50vw - 48px), 920px);
+            max-width: 920px;
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+        .design-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(9px, 0.9vw, 15px);
+            width: 100%;
+        }
+        .design-gallery-grid .design-thumb {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            padding: 4px;
+        }
+        .design-gallery-grid .design-thumb img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+        }
+        .design-folder-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: start;
+            gap: clamp(9px, 0.9vw, 15px);
+            width: 100%;
+            padding: 4px 0 14px;
+        }
+        .design-folder-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            justify-self: center;
+            width: 100%;
+            min-width: 0;
+            padding: 4px 4px;
+        }
+        .design-folder-button:nth-child(1) { grid-column: 1; }
+        .design-folder-button:nth-child(2) { grid-column: 2; }
+        .design-folder-button img {
+            width: 124px;
+            height: 124px;
+            object-fit: contain;
+        }
+        .profile-cutout {
+            flex: 0 0 auto;
+            width: 136px;
+            height: 136px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+        }
+        .profile-cutout img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        @media (max-width: 760px) {
+            .design-layout { width: 100%; max-width: 100%; }
+            .design-gallery-grid { gap: 6px; }
+            .design-folder-row { gap: 6px; }
+            .design-folder-button img { width: 92px; height: 92px; }
+            .profile-cutout { width: 108px; height: 108px; }
+        }
+
+        /* Games modal and responsive desktop icon strip */
+        .home-icon-column { width: 150px; }
+        .games-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(0,0,0,.78);
+        }
+        .games-modal.open { display: flex; }
+        .games-window {
+            display: flex;
+            flex-direction: column;
+            width: min(1100px, calc(100vw - 32px));
+            height: min(780px, calc(100vh - 32px));
+            min-height: 0;
+        }
+        .games-titlebar { height: 30px; min-height: 30px; }
+        .games-titlebar { display: flex; align-items: center; justify-content: space-between; }
+        .games-titlebar > div { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        .games-content { flex: 1; min-height: 0; overflow: hidden; background: #10131a; }
+        .games-frame { display: block; width: 100%; height: 100%; border: 0; background: #10131a; }
+        .games-close { width: 22px; height: 20px; flex: 0 0 auto; }
+        @media (max-width: 640px) {
+            .home-icon-column {
+                width: 82px !important;
+                gap: 10px !important;
+                padding: 12px 4px 8px !important;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+            }
+            .home-icon-column .retro-icon-btn > div {
+                width: 62px !important;
+                height: 62px !important;
+            }
+            .home-icon-column .icon-label {
+                max-width: 74px;
+                font-size: 9px;
+            }
+            .games-modal { padding: 6px; }
+            .games-window {
+                width: calc(100vw - 12px);
+                height: calc(100vh - 12px);
+                height: calc(100dvh - 12px);
+                max-height: none;
+            }
+            .games-titlebar { height: 34px; min-height: 34px; padding-left: 8px; padding-right: 7px; }
+            .games-close { width: 28px; height: 25px; font-size: 12px; }
+        }
+
+
+/* Seletor de idioma: aparece somente na Home */
+#language-switcher{
+    position:absolute;
+    top:14px;
+    right:22px;
+    left:auto;
+    z-index:80;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:0;
+    padding:0;
+    background:transparent;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+}
+#language-switcher .language-flag{
+    display:block;
+    width:37.5px;
+    height:24.75px;
+    flex:0 0 auto;
+    margin:0;
+    padding:0;
+    overflow:visible;
+    cursor:pointer;
+    background:transparent;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    appearance:none;
+    -webkit-appearance:none;
+    transition:transform .15s ease, opacity .15s ease;
+    opacity:.76;
+}
+#language-switcher .language-flag img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:fill;
+    image-rendering:pixelated;
+    image-rendering:crisp-edges;
+}
+#language-switcher .language-flag.is-active{opacity:1}
+#language-switcher .language-flag:hover{transform:scale(1.08);opacity:1}
+#language-switcher .language-flag:focus-visible{outline:2px dotted #fff;outline-offset:3px}
+@media(max-width:640px){
+    #language-switcher{top:9px;right:12px;gap:8px}
+    #language-switcher .language-flag{width:27px;height:18px}
+}
+
+</style>
 </head>
-<body>
-<main>
-<header>
- <div><h1>OFFICE RUN<span style="color:#f0d38b">.</span></h1></div>
- <div class="stats">PONTUAÇÃO<br><strong id="score">00000</strong><br>RECORDE <span id="best">00000</span></div>
-</header>
-<div class="stage">
- <canvas id="game" width="960" height="320" aria-label="Office Run, jogo de corrida em pixel art"></canvas>
- <div class="overlay" id="overlay">
-  <div class="kicker">OFFICE RUN · PRESS START</div>
-  <h2 id="overlayTitle">Me ajude a fazer entregas.</h2>
-  <p id="overlayText">Pule os computadores e abaixe-se para passar sob as luminárias.</p>
-  <button id="start">COMEÇAR</button>
- </div>
+<body class="relative w-screen h-screen m-0 p-0 overflow-hidden flex flex-col justify-between">
+
+<!-- ================================================================= -->
+    <!-- MAIN HOME PAGE (FUNDO: fundo.jpg — paisagem surrealista)          -->
+    <!-- ================================================================= -->
+    <section id="page-home" class="page-view absolute inset-0 z-10 flex flex-row">
+
+        <div id="language-switcher" role="group" aria-label="Language selection">
+  <button type="button" id="language-pt" class="language-flag is-active" aria-label="Português (Brasil)" title="Português (Brasil)" aria-pressed="true">
+    <img src="imagens/extraidas/imagem-001.png" alt="Bandeira pixelada do Brasil">
+  </button>
+  <button type="button" id="language-en" class="language-flag" aria-label="English (United States)" title="English (United States)" aria-pressed="false">
+    <img src="imagens/extraidas/imagem-002.png" alt="Pixelated United States flag">
+  </button>
 </div>
-<div class="mobile"><button id="jumpBtn">↑ PULAR</button><button id="duckBtn">↓ AGACHAR</button></div>
-</main>
-<script src="game.js" defer></script>
+
+
+
+        <!-- BACKGROUND IMAGE -->
+        <div class="absolute inset-0 z-0">
+            <img src="fundo.jpg"
+                 alt="Paisagem surrealista"
+                 class="w-full h-full object-cover object-center select-none"
+                 draggable="false" />
+        </div>
+
+        <!-- ÍCONES: coluna esquerda -->
+        <div class="home-icon-column relative z-10 flex flex-col items-center justify-start gap-6 pt-8 pl-6 pr-3 flex-shrink-0" style="width:150px;">
+            <div onclick="navigateTo('design')" class="retro-icon-btn flex flex-col items-center cursor-pointer select-none">
+                <div class="w-24 h-24 flex items-center justify-center drop-shadow-[0_4px_6px_rgba(0,0,0,0.7)]">
+                    <img src="imagens/extraidas/imagem-003.png" alt="Design" class="w-full h-full pixel-img" draggable="false" />
+                </div>
+                <span class="icon-label mt-1 text-white font-bold text-[10px] text-center leading-tight">Design</span>
+            </div>
+            <div onclick="navigateTo('video')" class="retro-icon-btn flex flex-col items-center cursor-pointer select-none">
+                <div class="w-24 h-24 flex items-center justify-center drop-shadow-[0_4px_6px_rgba(0,0,0,0.7)]">
+                    <img src="imagens/extraidas/imagem-004.png" alt="Vídeos" class="w-full h-full pixel-img" draggable="false" />
+                </div>
+                <span class="icon-label mt-1 text-white font-bold text-[10px] text-center leading-tight">Vídeos</span>
+            </div>
+            <div onclick="navigateTo('uiux')" class="retro-icon-btn flex flex-col items-center cursor-pointer select-none">
+                <div class="w-24 h-24 flex items-center justify-center drop-shadow-[0_4px_6px_rgba(0,0,0,0.7)]">
+                    <img src="imagens/extraidas/imagem-005.png" alt="UX/UI Design" class="w-full h-full pixel-img" draggable="false" />
+                </div>
+                <span class="icon-label mt-1 text-white font-bold text-[10px] text-center leading-tight">UX/UI Design</span>
+            </div>
+            <div onclick="navigateTo('fotografia')" class="retro-icon-btn flex flex-col items-center cursor-pointer select-none">
+                <div class="w-24 h-24 flex items-center justify-center drop-shadow-[0_4px_6px_rgba(0,0,0,0.7)]">
+                    <img src="imagens/extraidas/imagem-006.png" alt="Fotografia" class="w-full h-full pixel-img" draggable="false" />
+                </div>
+                <span class="icon-label mt-1 text-white font-bold text-[10px] text-center leading-tight">Fotografia</span>
+            </div>
+            <div role="button" tabindex="0" aria-label="Abrir Games" onclick="openGamesModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGamesModal();}" class="retro-icon-btn flex flex-col items-center cursor-pointer select-none">
+                <div class="w-24 h-24 flex items-center justify-center drop-shadow-[0_4px_6px_rgba(0,0,0,0.7)]">
+                    <img src="imagens/extraidas/imagem-007.png" alt="Games" class="w-full h-full object-contain pixel-img" draggable="false" />
+                </div>
+                <span class="icon-label mt-1 text-white font-bold text-[10px] text-center leading-tight">Games</span>
+            </div>
+        </div>
+
+        <!-- JANELA WIN98 GRANDE -->
+        <div class="relative z-10 flex-1 flex items-center justify-center p-3 sm:p-5">
+            <div id="main-portfolio-window" class="win98-box flex flex-col w-full h-full" style="width: 100%; max-width: 800px; height: fit-content; max-height: 88vh;">
+
+                <!-- Titlebar -->
+                <div class="bg-[#000080] h-7 px-2 flex items-center justify-between flex-shrink-0">
+                    <div class="flex items-center gap-1.5">
+                        <img src="imagens/extraidas/imagem-008.png" class="w-4 h-4 pixel-img" alt="" />
+                        <span class="text-white text-xs font-bold">Portfólio</span>
+                    </div>
+                    <div class="flex gap-1">
+                        <button class="win98-button w-5 h-4 text-[9px] leading-none">_</button>
+                        <button class="win98-button w-5 h-4 text-[9px] leading-none">□</button>
+                        <button class="win98-button close-page-button w-5 h-4 text-[9px] leading-none">✕</button>
+                    </div>
+                </div>
+
+                <!-- Conteúdo rolável -->
+                <div class="flex-1 min-h-0 overflow-y-auto bg-white">
+
+                    <!-- Body -->
+                    <div class="p-4 sm:p-6 flex flex-col gap-5">
+
+                        <!-- Nome e bio -->
+                        <div class="flex gap-4 items-start">
+                            <div class="profile-cutout" aria-label="Retrato em preto e branco com estrela vermelha">
+                                <img src="imagens/extraidas/imagem-009.png" alt="Retrato em preto e branco com estrela vermelha" draggable="false" />
+                            </div>
+                            <div>
+                                <h1 class="text-xl sm:text-2xl font-bold text-black leading-tight">Pedro Delvaux</h1>
+                                <p class="text-xs sm:text-sm text-gray-700 mt-2 leading-relaxed max-w-md">
+                                    Publicitário e UX/UI Designer.
+                                </p>
+                            </div>
+                        </div>
+
+                        <hr class="border-gray-300" />
+
+                        <!-- Disponível / Sociais -->
+                        <div class="flex flex-wrap gap-8 text-xs text-gray-700">
+                            <div>
+                                <p class="font-bold text-black mb-1">Email</p>
+                                <a href="mailto:Pedrodelvauxdasilva@gmail.com" class="text-[#0000cc] underline">Pedrodelvauxdasilva@gmail.com</a>
+                            </div>
+                            <div>
+                                <p class="font-bold text-black mb-1">Sociais</p>
+                                <a href="https://www.linkedin.com/in/pedro-delvaux-a5454517b/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-[#0000cc] underline">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+                                    PedroDelvaux/in
+                                </a>
+                                <a href="https://www.instagram.com/pedrodelvaux/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-[#0000cc] underline">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" class="w-3.5 h-3.5"><defs><linearGradient id="instagramGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#FFB13D"/><stop offset="45%" stop-color="#E1306C"/><stop offset="100%" stop-color="#833AB4"/></linearGradient></defs><path fill="url(#instagramGradient)" d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
+                                    @Pedrodelvaux
+                                </a>
+                            </div>
+                        </div>
+
+                        <hr class="border-gray-300" />
+
+                        <!-- Sobre -->
+                        <div class="flex flex-col gap-3">
+                            <h2 class="text-base font-bold text-black">Sobre</h2>
+                            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                                Minha trajetória na comunicação começou fora do Brasil. Enquanto cursava Direito na Universidade de Lisboa, em Portugal, descobri que meu verdadeiro interesse estava na comunicação. De volta ao Brasil, decidi mergulhar de vez nesse universo e comecei a estudar Publicidade e Propaganda.
+                            </p>
+                            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                                Hoje, já tive experiências práticas que cobrem praticamente toda a jornada digital de uma marca: atuo com copywriting, UX/UI design, SEO, edição de vídeo, motion graphics, identidade visual e estratégia de conteúdo, além de ter vivido o ritmo do marketing corporativo e análise de dados. Também levo essa visão para projetos internacionais de branding e web e para a criação de conteúdo digital.
+                            </p>
+                            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                                Sigo em constante atualização, acompanhando tendências, ferramentas e comportamentos de consumo para entregar uma comunicação estratégica, criativa e orientada a resultados reais para cada cliente.
+                            </p>
+                        </div>
+
+                        <hr class="border-gray-300" />
+
+<!-- My Work -->
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-black mb-3">My Work</h2>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <button type="button" onclick="navigateTo('design')" aria-label="Abrir Design" class="win98-inset aspect-video overflow-hidden cursor-pointer retro-icon-btn">
+                                    <img src="imagens/lamine-yamal-home.png" alt="Design" class="w-full h-full object-cover" draggable="false" />
+                                </button>
+                                <button type="button" onclick="navigateTo('video')" aria-label="Abrir Vídeos" class="win98-inset aspect-video overflow-hidden cursor-pointer retro-icon-btn">
+                                    <img src="imagens/extraidas/imagem-010.png" alt="Vídeos" class="w-full h-full object-cover" draggable="false" />
+                                </button>
+                                <button type="button" onclick="navigateTo('uiux')" aria-label="Abrir UI/UX" class="win98-inset aspect-video overflow-hidden cursor-pointer retro-icon-btn">
+                                    <img src="imagens/extraidas/imagem-011.png" alt="UX/UI Design" class="w-full h-full object-cover object-top" draggable="false" />
+                                </button>
+                                <button type="button" onclick="navigateTo('fotografia')" aria-label="Abrir Fotografia" class="win98-inset aspect-video overflow-hidden cursor-pointer retro-icon-btn">
+                                    <img src="imagens/extraidas/imagem-012.jpg" alt="Fotografia" class="w-full h-full object-cover" draggable="false" />
+                                </button>
+                            </div>
+                        </div>
+
+                        <hr class="border-gray-300" />
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PÁGINAS EM TELA CHEIA (imagem de fundo + barra para fechar)        -->
+    <!-- ================================================================= -->
+    <section id="page-design" class="page-view page-hidden absolute inset-0 z-20 flex flex-col bg-black">
+        <img src="imagens/extraidas/imagem-013.jpg" alt="" class="absolute inset-0 w-full h-full object-cover select-none" draggable="false" />
+        <header class="relative z-10 flex items-center justify-between h-9 px-2 bg-[#c0c0c0] border-b-2 border-[#404040] border-t-2 border-t-white">
+            <div class="flex items-center gap-2">
+                <button onclick="navigateTo('home')" aria-label="Voltar" class="win98-button w-7 h-6 text-xs leading-none cursor-pointer">←</button>
+                <div class="flex items-center gap-2 text-sm font-bold text-black"><img src="imagens/extraidas/imagem-003.png" alt="" class="w-5 h-5 pixel-img" /> Design</div>
+            </div>
+            <button onclick="navigateTo('home')" aria-label="Fechar página" class="win98-button close-page-button w-7 h-6 text-xs leading-none cursor-pointer">✕</button>
+        </header>
+        <main class="relative z-10 flex-1 overflow-y-auto p-3 md:p-6 pb-10">
+            <div class="design-layout">
+                <div id="design-gallery" class="design-gallery-grid"></div>
+                <div id="design-folders" class="design-folder-row"></div>
+            </div>
+        </main>
+    </section>
+
+    <section id="page-video" class="page-view page-hidden absolute inset-0 z-20 flex flex-col bg-black">
+        <img src="imagens/extraidas/imagem-014.jpg" alt="" class="absolute inset-0 w-full h-full object-cover select-none" draggable="false" />
+        <header class="relative z-10 flex items-center justify-between h-9 px-2 bg-[#c0c0c0] border-b-2 border-[#404040] border-t-2 border-t-white">
+            <div class="flex items-center gap-2">
+                <button onclick="navigateTo('home')" aria-label="Voltar" class="win98-button w-7 h-6 text-xs leading-none cursor-pointer">←</button>
+                <div class="flex items-center gap-2 text-sm font-bold text-black"><img src="imagens/extraidas/imagem-004.png" alt="" class="w-5 h-5 pixel-img" /> Vídeos</div>
+            </div>
+            <button onclick="navigateTo('home')" aria-label="Fechar página" class="win98-button close-page-button w-7 h-6 text-xs leading-none cursor-pointer">✕</button>
+        </header>
+        <main class="relative z-20 flex-1 overflow-y-auto p-3 md:p-6 flex items-center justify-center">
+            <div class="w-full flex flex-wrap items-center justify-center gap-10 md:gap-16">
+                <button type="button" onclick="openVideoFolder('edits')" class="retro-icon-btn flex flex-col items-center cursor-pointer select-none">
+                    <img src="directory_closed-3.png" alt="Pasta Edits" class="w-20 h-20 md:w-24 md:h-24 object-contain pixel-img drop-shadow-[0_6px_8px_rgba(0,0,0,0.7)]" draggable="false" />
+                    <span class="icon-label mt-2 text-white font-bold text-sm md:text-base">Edits</span>
+                </button>
+                <button type="button" onclick="openVideoFolder('social')" class="retro-icon-btn flex flex-col items-center cursor-pointer select-none">
+                    <img src="directory_closed-3.png" alt="Pasta Social Media" class="w-20 h-20 md:w-24 md:h-24 object-contain pixel-img drop-shadow-[0_6px_8px_rgba(0,0,0,0.7)]" draggable="false" />
+                    <span class="icon-label mt-2 text-white font-bold text-sm md:text-base">Social Media</span>
+                </button>
+                <button type="button" onclick="openVideoFolder('ia')" class="retro-icon-btn flex flex-col items-center cursor-pointer select-none">
+                    <img src="directory_closed-3.png" alt="Pasta Vídeos de IA" class="w-20 h-20 md:w-24 md:h-24 object-contain pixel-img drop-shadow-[0_6px_8px_rgba(0,0,0,0.7)]" draggable="false" />
+                    <span class="icon-label mt-2 text-white font-bold text-sm md:text-base">Vídeos de IA</span>
+                </button>
+            </div>
+        </main>
+    </section>
+
+    <!-- MODAL: Pastas de vídeos -->
+    <div id="video-folder-modal" class="hidden fixed inset-0 z-[70] bg-black/80 flex items-center justify-center p-3 sm:p-4">
+        <div class="win98-box flex flex-col w-full max-w-5xl max-h-[90vh]">
+            <div class="flex items-center justify-between h-8 px-2 bg-[#000080] flex-shrink-0">
+                <div class="flex items-center gap-2 text-white text-xs font-bold">
+                    <img src="directory_closed-3.png" alt="" class="w-4 h-4 object-contain pixel-img" />
+                    <span id="video-folder-title">Vídeos</span>
+                </div>
+                <button onclick="closeVideoFolder()" aria-label="Fechar vídeos" class="win98-button w-6 h-5 text-xs leading-none cursor-pointer font-bold">✕</button>
+            </div>
+            <div id="video-folder-grid" class="flex-1 overflow-y-auto p-3 sm:p-4 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+    </div>
+
+    <section id="page-uiux" class="page-view page-hidden absolute inset-0 z-20 flex flex-col bg-black">
+        <img src="imagens/extraidas/imagem-015.jpg" alt="" class="absolute inset-0 w-full h-full object-cover select-none" draggable="false" />
+        <header class="relative z-10 flex items-center justify-between h-9 px-2 bg-[#c0c0c0] border-b-2 border-[#404040] border-t-2 border-t-white">
+            <div class="flex items-center gap-2">
+                <button onclick="navigateTo('home')" aria-label="Voltar" class="win98-button w-7 h-6 text-xs leading-none cursor-pointer">←</button>
+                <div class="flex items-center gap-2 text-sm font-bold text-black"><img src="imagens/extraidas/imagem-005.png" alt="" class="w-5 h-5 pixel-img" /> UX/UI Design</div>
+            </div>
+            <button onclick="navigateTo('home')" aria-label="Fechar página" class="win98-button close-page-button w-7 h-6 text-xs leading-none cursor-pointer">✕</button>
+        </header>
+        <main class="relative z-10 flex-1 flex flex-col items-center justify-center gap-6 md:gap-10 p-4 pb-16">
+                <div class="flex items-start gap-8 sm:gap-10 md:gap-20">
+                    <div onclick="openIpModal()" class="retro-icon-btn flex flex-col items-center cursor-pointer select-none">
+                        <div class="w-14 h-14 sm:w-20 sm:h-20 md:w-24 md:h-24 drop-shadow-[0_10px_10px_rgba(0,0,0,0.7)]">
+                            <img src="directory_closed-3.png" alt="Pasta" class="w-full h-full object-contain pixel-img" draggable="false" />
+                        </div>
+                        <span class="icon-label mt-2 text-white font-bold text-xs sm:text-sm md:text-base px-2 sm:px-3 py-1 text-center">Ip Custodian</span>
+                    </div>
+                    <div onclick="openBanrisulModal()" class="retro-icon-btn flex flex-col items-center cursor-pointer select-none">
+                        <div class="w-14 h-14 sm:w-20 sm:h-20 md:w-24 md:h-24 drop-shadow-[0_10px_10px_rgba(0,0,0,0.7)]">
+                            <img src="directory_closed-3.png" alt="Pasta" class="w-full h-full object-contain pixel-img" draggable="false" />
+                        </div>
+                        <span class="icon-label mt-2 text-white font-bold text-xs sm:text-sm md:text-base px-2 sm:px-3 py-1 text-center">Banrisul Seguros</span>
+                    </div>
+                </div>
+                <p class="script-title text-2xl sm:text-3xl md:text-5xl text-white text-center px-4">Este site também foi criado por mim</p>
+        </main>
+    </section>
+
+
+    <section id="page-fotografia" class="page-view page-hidden absolute inset-0 z-20 flex flex-col bg-black">
+        <img src="imagens/extraidas/imagem-014.jpg" alt="" class="absolute inset-0 w-full h-full object-cover select-none" draggable="false" />
+        <header class="relative z-10 flex items-center justify-between h-9 px-2 bg-[#c0c0c0] border-b-2 border-[#404040] border-t-2 border-t-white">
+            <div class="flex items-center gap-2">
+                <button onclick="navigateTo('home')" aria-label="Voltar" class="win98-button w-7 h-6 text-xs leading-none cursor-pointer">←</button>
+                <div class="flex items-center gap-2 text-sm font-bold text-black"><img src="imagens/extraidas/imagem-006.png" alt="" class="w-5 h-5 pixel-img" /> Fotografia</div>
+            </div>
+            <button onclick="navigateTo('home')" aria-label="Fechar página" class="win98-button close-page-button w-7 h-6 text-xs leading-none cursor-pointer">✕</button>
+        </header>
+        <main class="relative z-10 flex-1 overflow-y-auto p-3 md:p-8 pb-16 flex items-center justify-center">
+            <div class="w-full flex flex-wrap items-center justify-center gap-10 md:gap-16">
+                <button type="button" onclick="openPhotoFolder('brecho')" class="retro-icon-btn flex flex-col items-center cursor-pointer select-none">
+                    <img src="directory_closed-3.png" alt="Pasta Brechó" class="w-20 h-20 md:w-24 md:h-24 object-contain pixel-img drop-shadow-[0_6px_8px_rgba(0,0,0,0.7)]" draggable="false" />
+                    <span class="icon-label mt-2 text-white font-bold text-sm md:text-base">Brechó</span>
+                </button>
+                <button type="button" onclick="openPhotoFolder('hamburgueria')" class="retro-icon-btn flex flex-col items-center cursor-pointer select-none">
+                    <img src="directory_closed-3.png" alt="Pasta Hamburgueria" class="w-20 h-20 md:w-24 md:h-24 object-contain pixel-img drop-shadow-[0_6px_8px_rgba(0,0,0,0.7)]" draggable="false" />
+                    <span class="icon-label mt-2 text-white font-bold text-sm md:text-base">Hamburgueria</span>
+                </button>
+            </div>
+        </main>
+    </section>
+
+
+
+    <!-- MODAL: ID Visual -->
+    <div id="idvisual-modal" class="hidden fixed inset-0 z-[55] bg-black/70 flex items-center justify-center p-3 sm:p-4">
+        <div class="win98-box flex flex-col w-full max-w-3xl max-h-[90vh]">
+            <div class="flex items-center justify-between h-8 px-2 bg-[#000080] flex-shrink-0">
+                <span class="text-white text-xs font-bold">ID Visual</span>
+                <button onclick="document.getElementById('idvisual-modal').classList.add('hidden')" class="win98-button w-6 h-5 text-xs leading-none cursor-pointer font-bold">✕</button>
+            </div>
+            <div class="overflow-y-auto p-4 sm:p-5 flex flex-col items-center gap-3">
+                <p class="text-sm font-bold text-black text-center">Bridge-It</p>
+                <iframe src="bridge-it.pdf" title="Bridge-It" class="w-full border border-gray-400 bg-white" style="height: min(72vh, 760px);" loading="lazy"></iframe>
+                <a href="bridge-it.pdf" target="_blank" rel="noopener" class="win98-button px-3 py-1 text-xs">Abrir PDF em nova aba</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Ip Custodian -->
+    <div id="ip-modal" class="hidden fixed inset-0 z-[55] bg-black/70 flex items-center justify-center p-3 sm:p-4">
+        <div class="win98-box flex flex-col w-full max-w-xl max-h-[90vh]">
+            <div class="flex items-center justify-between h-8 px-2 bg-[#000080] flex-shrink-0">
+                <span class="text-white text-xs font-bold">Ip Custodian</span>
+                <button onclick="document.getElementById('ip-modal').classList.add('hidden')" class="win98-button w-6 h-5 text-xs leading-none cursor-pointer font-bold">✕</button>
+            </div>
+            <div class="overflow-y-auto p-4 sm:p-5 flex flex-col items-center gap-4">
+                <img src="imagens/extraidas/imagem-016.png" alt="Ip Custodian" class="w-full object-cover cursor-zoom-in" draggable="false" onclick="openLightboxSrc('imagens/ip-custodian.png','Ip Custodian')" />
+                <a href="https://myipcustodian.com/" target="_blank" class="win98-button px-5 py-1 cursor-pointer text-sm font-bold text-[#000080] underline hover:text-[#000080]">acesse aqui</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Banrisul Seguros -->
+    <div id="banrisul-modal" class="hidden fixed inset-0 z-[55] bg-black/70 flex items-center justify-center p-3 sm:p-4">
+        <div class="win98-box flex flex-col w-full max-w-4xl max-h-[90vh]">
+            <div class="flex items-center justify-between h-8 px-2 bg-[#000080] flex-shrink-0">
+                <span class="text-white text-xs font-bold">Banrisul Seguros</span>
+                <button onclick="document.getElementById('banrisul-modal').classList.add('hidden')" class="win98-button w-6 h-5 text-xs leading-none cursor-pointer font-bold">✕</button>
+            </div>
+            <div class="overflow-y-auto p-4 sm:p-5 flex flex-col gap-4">
+                <p class="text-sm font-bold text-black text-center">Página interna do Banrisul Corretora de Seguros</p>
+                <div class="flex flex-col sm:flex-row gap-4 items-start justify-center">
+                    <div class="flex flex-col items-center gap-1 flex-1">
+                        <span class="text-xs font-bold text-black">Antes</span>
+                        <img src="imagens/extraidas/imagem-017.png" alt="Antes" class="w-full object-cover cursor-zoom-in" draggable="false" onclick="openLightboxSrc('imagens/banrisul-antes.png','Antes')" />
+                    </div>
+                    <div class="flex flex-col items-center gap-1 flex-1">
+                        <span class="text-xs font-bold text-black">Depois</span>
+                        <img src="imagens/extraidas/imagem-011.png" alt="Depois" class="w-full object-cover cursor-zoom-in" draggable="false" onclick="openLightboxSrc('imagens/banrisul-depois.png','Depois')" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Ver mais fotos (pasta Win98) -->
+    <div id="folder-modal" class="hidden fixed inset-0 z-[50] bg-black/70 flex items-center justify-center p-4">
+        <div class="win98-box flex flex-col w-full max-w-2xl max-h-[85vh]">
+            <!-- Titlebar -->
+            <div class="flex items-center justify-between h-8 px-2 bg-[#000080]">
+                <div class="flex items-center gap-2 text-white text-xs font-bold">
+                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="w-4 h-4">
+                        <rect x="1" y="4" width="14" height="10" fill="#f0c040" stroke="#000" stroke-width="1"/>
+                        <rect x="1" y="3" width="5" height="2" fill="#f0c040" stroke="#000" stroke-width="1"/>
+                    </svg>
+                    Ver mais
+                </div>
+                <button onclick="closeFolderModal()" class="win98-button w-6 h-5 text-xs leading-none cursor-pointer font-bold">✕</button>
+            </div>
+            <!-- Content -->
+            <div class="flex-1 overflow-y-auto p-4">
+                <div id="folder-modal-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3"></div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- MODAL: Pastas de Fotografia -->
+    <div id="photo-folder-modal" class="hidden fixed inset-0 z-[52] bg-black/70 flex items-center justify-center p-4">
+        <div class="win98-box flex flex-col w-full max-w-3xl max-h-[85vh]">
+            <div class="flex items-center justify-between h-8 px-2 bg-[#000080] flex-shrink-0">
+                <div class="flex items-center gap-2 text-white text-xs font-bold">
+                    <img src="directory_closed-3.png" alt="" class="w-4 h-4 object-contain pixel-img" />
+                    <span id="photo-folder-title">Fotografia</span>
+                </div>
+                <button onclick="closePhotoFolder()" class="win98-button w-6 h-5 text-xs leading-none cursor-pointer font-bold">✕</button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-4">
+                <div id="photo-folder-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX: imagem da galeria em tamanho maior -->
+    <div id="lightbox" class="hidden fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4 cursor-zoom-out" onclick="closeLightbox()">
+        <button onclick="closeLightbox()" aria-label="Fechar imagem" class="win98-button absolute top-3 right-3 w-8 h-7 cursor-pointer">✕</button>
+        <img id="lightbox-img" src="" alt="" class="max-w-[95vw] max-h-[90vh] object-contain" />
+    </div>
+
+<!-- DATA & NAVIGATION SCRIPT -->
+    
+    <!-- GAMES WINDOW: o jogo abre dentro desta janela e é descarregado ao fechar -->
+    <div id="games-modal" class="games-modal" role="dialog" aria-modal="true" aria-labelledby="games-window-title" aria-hidden="true">
+        <div class="win98-box games-window">
+            <div class="bg-[#000080] games-titlebar px-2 flex items-center justify-between flex-shrink-0">
+                <div class="flex items-center gap-2 min-w-0">
+                    <img src="imagens/extraidas/imagem-007.png" alt="" class="w-5 h-5 object-contain pixel-img" draggable="false" />
+                    <span id="games-window-title" class="text-white text-xs font-bold">Games</span>
+                </div>
+                <button type="button" class="win98-button close-page-button games-close leading-none" aria-label="Fechar Games" title="Fechar" onclick="closeGamesModal()">✕</button>
+            </div>
+            <div class="games-content">
+                <iframe id="games-frame" class="games-frame" title="Office Run" allow="fullscreen" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+<script>
+        const OFFICE_RUN_HTML = "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>OFFICE RUN — Pixel Runner<\/title>\n<style>\n:root{color-scheme:dark}\n*{box-sizing:border-box}\nhtml,body{width:100%;min-height:100%;margin:0}\nbody{min-height:100vh;display:grid;place-items:center;padding:22px;background:#11131a;color:#eee9dc;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:hidden}\nmain{width:min(100%,1000px)}\nheader{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:12px}\n.kicker{font-size:10px;letter-spacing:.2em;color:#9da9c0}\nh1{font-size:clamp(24px,4vw,36px);letter-spacing:-.07em;margin:5px 0 0}\n.stats{text-align:right;color:#9da9c0;font-size:10px;line-height:1.7}.stats strong{font-size:22px;color:#f2dfaa}\n.stage{position:relative;width:100%;border:3px solid #5c6a86;background:#151f36;box-shadow:0 20px 70px #000b;overflow:hidden}\ncanvas{display:block;width:100%;height:auto;aspect-ratio:3/1;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none}\n.overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:32px;background:rgba(8,12,22,.91)}\n.overlay:before{content:\"\";position:absolute;inset:12px;border:3px solid #b9a16b;box-shadow:inset 0 0 0 3px #182239,0 0 0 1px #e4d3a2;pointer-events:none}\n.overlay>*{position:relative;z-index:1}\n.overlay.hidden{display:none}.overlay h2{font-size:clamp(21px,4vw,34px);margin:9px 0 4px;letter-spacing:.035em;text-transform:uppercase;text-shadow:3px 3px 0 #000}\n.overlay p{max-width:520px;font-size:12px;line-height:1.8;color:#c5ccda}\nbutton{border:3px solid #e2ca8c;background:#e2ca8c;color:#171b27;padding:12px 22px;font:700 12px ui-monospace,monospace;letter-spacing:.1em;cursor:pointer;box-shadow:4px 4px 0 #655334;text-transform:uppercase}\nbutton:hover{background:#f7dfa5}button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #655334}button:disabled{opacity:.7;cursor:wait}\n.help{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;color:#a7aec0;font-size:10px;line-height:1.8}\nkbd{padding:2px 5px;border:1px solid #69748a;color:#f3e9d3}\n.mobile{display:none;gap:8px;margin-top:12px}\n.mobile button{flex:1;min-height:44px;background:#28344c;color:#fff;border-color:#65728c;touch-action:none;user-select:none;-webkit-user-select:none}\n@media(pointer:coarse){.mobile{display:flex}}\n@media(max-width:640px){\n body{min-height:100svh;padding:10px;display:flex;align-items:center;justify-content:center}\n main{width:100%}\n header{gap:8px;margin-bottom:8px;align-items:center}\n h1{font-size:clamp(20px,6vw,28px)}\n .stats{font-size:9px;line-height:1.5}\n .stats strong{font-size:18px}\n .stage{border-width:2px;box-shadow:0 8px 28px #0009}\n .overlay{padding:12px}\n .overlay:before{inset:5px;border-width:2px;box-shadow:inset 0 0 0 2px #182239,0 0 0 1px #e4d3a2}\n .overlay h2{font-size:clamp(16px,5vw,23px);margin:5px 0 2px}\n .overlay p{max-width:90%;font-size:10px;line-height:1.4;margin:4px auto 10px}\n button{padding:9px 16px;font-size:10px;border-width:2px}\n .mobile{display:flex;gap:8px;margin-top:9px}\n .mobile button{min-height:46px;padding:10px 5px;font-size:10px;letter-spacing:.05em;box-shadow:3px 3px 0 #655334}\n .help{display:none}\n}\n\n@media (max-height:520px) and (orientation:landscape){\n body{padding:6px}\n header{margin-bottom:5px}\n h1{font-size:20px}\n .stats{font-size:8px}\n .mobile{margin-top:5px}\n .mobile button{min-height:36px;padding:6px}\n}\n<\/style>\n\n<\/head>\n<body>\n<main>\n<header>\n <div><h1>OFFICE RUN<span style=\"color:#f0d38b\">.<\/span><\/h1><\/div>\n <div class=\"stats\">PONTUAÇÃO<br><strong id=\"score\">00000<\/strong><br>RECORDE <span id=\"best\">00000<\/span><\/div>\n<\/header>\n<div class=\"stage\">\n <canvas id=\"game\" width=\"960\" height=\"320\" aria-label=\"Office Run, jogo de corrida em pixel art\"><\/canvas>\n <div class=\"overlay\" id=\"overlay\">\n  <div class=\"kicker\">OFFICE RUN · PRESS START<\/div>\n  <h2 id=\"overlayTitle\">Me ajude a fazer entregas.<\/h2>\n  <p id=\"overlayText\">Pule os computadores e abaixe-se para passar sob as luminárias.<\/p>\n  <button id=\"start\">COMEÇAR<\/button>\n <\/div>\n<\/div>\n<div class=\"mobile\"><button id=\"jumpBtn\">↑ PULAR<\/button><button id=\"duckBtn\">↓ AGACHAR<\/button><\/div>\n<\/main>\n<script>\n(()=>{\n'use strict';\nconst SPRITE_DATA={idle:'imagens/extraidas/imagem-018.png',walk:'imagens/extraidas/imagem-019.png',run:'imagens/extraidas/imagem-020.png',jump:'imagens/extraidas/imagem-021.png',fall:'imagens/extraidas/imagem-022.png',roll:'imagens/extraidas/imagem-023.png'};\nconst BACKGROUND_DATA='imagens/extraidas/imagem-024.webp';\nconst OBSTACLE_DATA={\ncomputer:\"imagens/extraidas/imagem-025.png\",\nlampCyan:\"imagens/extraidas/imagem-026.png\",\nlampGreen:\"imagens/extraidas/imagem-027.png\",\nlampWhite:\"imagens/extraidas/imagem-028.png\",\nlampRed:\"imagens/extraidas/imagem-029.png\"\n};\nconst $=id=>document.getElementById(id);\nconst canvas=$('game'),ctx=canvas.getContext('2d',{alpha:false});\nctx.imageSmoothingEnabled=false;\nconst W=canvas.width,H=canvas.height,GROUND=259,CHAR_SIZE=80;\nconst ANIMS={\n idle:{frames:8,fps:6},walk:{frames:8,fps:10},run:{frames:8,fps:14},\n jump:{frames:10,fps:12},fall:{frames:4,fps:10},roll:{frames:8,fps:13}\n};\nconst sprites={};let assetsLoaded=0,assetErrors=[];\nconst obstacleSprites={};\nconst background=new Image();let backgroundLoaded=false;\nbackground.onload=()=>{backgroundLoaded=true;assetsLoaded++;prepareBackground();enableWhenReady();render();};\nbackground.onerror=()=>{assetErrors.push('background');enableWhenReady();};\nbackground.src=BACKGROUND_DATA;\nfor(const name of Object.keys(ANIMS)){\n const image=new Image();sprites[name]=image;\n image.onload=()=>{assetsLoaded++;enableWhenReady();render();};\n image.onerror=()=>{assetErrors.push(name);enableWhenReady();};\n image.src=SPRITE_DATA[name];\n}\nfor(const [name,src] of Object.entries(OBSTACLE_DATA)){\n const image=new Image();obstacleSprites[name]=image;\n image.onload=()=>{assetsLoaded++;enableWhenReady();render();};\n image.onerror=()=>{assetErrors.push(name);enableWhenReady();};\n image.src=src;\n}\nfunction enableWhenReady(){\n const total=Object.keys(ANIMS).length+1+Object.keys(OBSTACLE_DATA).length;\n if(assetsLoaded+assetErrors.length===total){\n  $('start').disabled=false;\n  $('start').textContent=mode==='over'?'JOGAR NOVAMENTE':'COMEÇAR';\n  $('overlayText').textContent=assetErrors.length\n   ? 'Alguns gráficos não carregaram ('+assetErrors.join(', ')+'), mas você já pode jogar.'\n   : 'Pule os computadores e abaixe-se para passar sob as luminárias.';\n }\n}\nlet mode='ready',lastTime=0,score=0,best=0;try{best=Number(localStorage.getItem('officeRunBest')||0);}catch(e){best=0;}\nlet speed=225,passed=0,spawnTimer=1.55,obstacles=[],distance=0,duckHeld=false;\nlet player={x:150,y:GROUND-CHAR_SIZE,vy:0,onGround:true,anim:'idle',frame:0,animClock:0};\n$('best').textContent=String(best).padStart(5,'0');\n\n// The provided office panorama contains several distinct office areas. It is repeated\n// in alternating mirrored copies to create a long, seamless scrolling background.\nconst bgTile=document.createElement('canvas');bgTile.width=W;bgTile.height=H;\nconst bgCtx=bgTile.getContext('2d');bgCtx.imageSmoothingEnabled=false;\nfunction prepareBackground(){if(!backgroundLoaded)return;bgCtx.clearRect(0,0,W,H);bgCtx.drawImage(background,0,0,W,H);}\nfunction drawBackground(){\n if(!backgroundLoaded){ctx.fillStyle='#1c2940';ctx.fillRect(0,0,W,H);return;}\n const offset=distance% (W*2);\n for(let i=-1;i<3;i++){\n  const x=i*W-offset;\n  ctx.save();\n  if(Math.abs(i)%2===1){ctx.translate(x+W,0);ctx.scale(-1,1);ctx.drawImage(bgTile,0,0);}\n  else ctx.drawImage(bgTile,x,0);\n  ctx.restore();\n }\n}\nfunction pixelRect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),w,h);}\nfunction drawComputer(o){\n const image=obstacleSprites.computer;\n const w=46,h=41.4,x=Math.round(o.x),y=GROUND-h;\n if(!image||!image.complete||!image.naturalWidth){\n  pixelRect(x+3,y+3,40,27,'#9aa7b8');pixelRect(x+6,y+6,34,21,'#24334d');\n  pixelRect(x+18,y+30,10,6,'#aeb8c8');pixelRect(x+8,y+36,30,5,'#68758b');return;\n }\n ctx.imageSmoothingEnabled=false;\n // Original computer/desk artwork at 30% of the previous display size.\n ctx.drawImage(image,x,y,w,h);\n}\nfunction currentLampColor(){return ['Ciano','Verde','Branco','Vermelho'][Math.floor(passed/15)%4];}\nfunction drawLight(o){\n const color=['Cyan','Green','White','Red'][Math.floor(passed/15)%4];\n const image=obstacleSprites['lamp'+color];\n const w=69,h=23,x=Math.round(o.x),y=GROUND-78;\n pixelRect(x+33,0,3,y+3,'#596477');\n pixelRect(x+34,0,1,y+3,'#aab4c4');\n pixelRect(x+29,0,11,3,'#7b879a');\n if(!image||!image.complete||!image.naturalWidth){\n  pixelRect(x+30,y,8,8,'#7b879a');pixelRect(x+5,y+8,59,5,'#d6dbe3');\n  pixelRect(x+10,y+13,49,5,'#7b879a');return;\n }\n ctx.imageSmoothingEnabled=false;\n // Original hanging lamp artwork at 30% of the previous display size.\n ctx.drawImage(image,x,y,w,h);\n}\nfunction drawPlayer(){\n const image=sprites[player.anim]||sprites.idle;\n if(!image||!image.complete||!image.naturalWidth){\n  const x=Math.round(player.x+20),y=Math.round(player.y+12);\n  pixelRect(x+10,y+3,24,24,'#e7c49a');\n  pixelRect(x+7,y+27,31,29,'#4f83bd');\n  pixelRect(x+5,y+52,12,18,'#26364f');pixelRect(x+27,y+52,12,18,'#26364f');\n  pixelRect(x+13,y+11,4,4,'#202536');pixelRect(x+27,y+11,4,4,'#202536');\n  return;\n }\n const data=ANIMS[player.anim]||ANIMS.idle;\n const frame=Math.max(0,Math.min(data.frames-1,player.frame));\n // Each PNG is a horizontal strip of exact 64x64 transparent frames. roll.png is 512x64/8 frames.\n ctx.imageSmoothingEnabled=false;\n ctx.drawImage(image,frame*64,0,64,64,Math.round(player.x),Math.round(player.y),CHAR_SIZE,CHAR_SIZE);\n}\nfunction render(){\n ctx.clearRect(0,0,W,H);drawBackground();\n for(const obstacle of obstacles){if(obstacle.type==='computer')drawComputer(obstacle);else drawLight(obstacle);}\n // Small ground shadow under the character.\n pixelRect(player.x+22,GROUND-2,38,3,'#101725');drawPlayer();\n\n}\nfunction setAnimation(name){if(player.anim!==name){player.anim=name;player.frame=0;player.animClock=0;}}\nfunction startGame(){\n mode='play';score=0;speed=225;passed=0;spawnTimer=1.5;obstacles=[];distance=0;duckHeld=false;\n player={x:150,y:GROUND-CHAR_SIZE,vy:0,onGround:true,anim:'walk',frame:0,animClock:0};\n $('score').textContent='00000';$('overlay').classList.add('hidden');\n lastTime=performance.now();requestAnimationFrame(loop);\n}\n$('start').addEventListener('click',startGame);\nfunction jump(){if(mode!=='play'||!player.onGround||duckHeld)return;player.vy=-610;player.onGround=false;setAnimation('jump');}\nfunction setDuck(value){duckHeld=value;}\nwindow.addEventListener('keydown',event=>{\n if(['Space','ArrowUp','ArrowDown'].includes(event.code))event.preventDefault();\n if((event.code==='Space'||event.code==='ArrowUp')&&!event.repeat)jump();\n if(event.code==='ArrowDown')setDuck(true);\n if((event.code==='Enter'||event.code==='KeyR')&&mode!=='play')startGame();\n});\nwindow.addEventListener('keyup',event=>{if(event.code==='ArrowDown')setDuck(false);});\n$('jumpBtn').addEventListener('pointerdown',event=>{event.preventDefault();jump();});\n$('duckBtn').addEventListener('pointerdown',event=>{event.preventDefault();setDuck(true);});\n['pointerup','pointerleave','pointercancel'].forEach(type=>$('duckBtn').addEventListener(type,()=>setDuck(false)));\nfunction addObstacle(){const type=Math.random()<.56?'computer':'light';obstacles.push({type,x:W+35,w:type==='computer'?40:69,passed:false});}\nfunction endGame(){\n if(mode!=='play')return;mode='over';best=Math.max(best,Math.floor(score));\n try{localStorage.setItem('officeRunBest',String(best));}catch(e){}\n $('best').textContent=String(best).padStart(5,'0');\n $('overlayTitle').textContent='Fim do expediente.';\n $('overlayText').textContent=`Você fez ${Math.floor(score)} pontos e desviou de ${passed} obstáculos.`;\n $('start').textContent='JOGAR NOVAMENTE';$('overlay').classList.remove('hidden');\n}\nfunction update(dt){\n const running=passed>=5;\n speed=Math.min(560,(running?305:225)+Math.max(0,score-5)*2.1);\n score+=dt*(running?14:8);$('score').textContent=String(Math.floor(score)).padStart(5,'0');\n distance+=speed*.24*dt;spawnTimer-=dt;\n if(spawnTimer<=0){addObstacle();spawnTimer=Math.max(1.02,1.72-(speed-225)/720)+Math.random()*.38;}\n for(const obstacle of obstacles)obstacle.x-=speed*dt;\n obstacles=obstacles.filter(obstacle=>obstacle.x+obstacle.w>-20);\n for(const obstacle of obstacles){if(!obstacle.passed&&obstacle.x+obstacle.w<player.x){obstacle.passed=true;passed++;}}\n player.vy+=1550*dt;player.y+=player.vy*dt;\n if(player.y>=GROUND-CHAR_SIZE){player.y=GROUND-CHAR_SIZE;player.vy=0;player.onGround=true;}\n const ducking=duckHeld&&player.onGround;\n if(!player.onGround)setAnimation(player.vy>100?'fall':'jump');\n else if(ducking)setAnimation('roll');\n else setAnimation(running?'run':'walk');\n const animation=ANIMS[player.anim];player.animClock+=dt;\n // Roll is a real 8-frame looping animation while the down key is held.\n player.frame=Math.floor(player.animClock*animation.fps)%animation.frames;\n // Character hitbox changes during roll so overhead lights can be passed safely.\n const px=player.x+25,pw=34;\n const py=ducking?GROUND-43:player.y+17;\n const ph=ducking?31:61;\n for(const obstacle of obstacles){\n  // Hitboxes are inset from transparent artwork so collisions match visible pixels.\n  const ox=obstacle.x+(obstacle.type==='computer'?2:3);\n  const ow=obstacle.type==='computer'?42:63;\n  const oy=obstacle.type==='computer'?GROUND-37:GROUND-64;\n  const oh=obstacle.type==='computer'?37:16;\n  if(px<ox+ow&&px+pw>ox&&py<oy+oh&&py+ph>oy){endGame();break;}\n }\n}\nfunction loop(now){if(mode!=='play')return;const dt=Math.min((now-lastTime)/1000,.035);lastTime=now;update(dt);render();if(mode==='play')requestAnimationFrame(loop);}\nwindow.officeRunDiagnostics=()=>({mode,loaded:Object.keys(ANIMS).filter(name=>sprites[name].complete&&sprites[name].naturalWidth>0),failed:assetErrors.slice(),rollWidth:sprites.roll.naturalWidth,rollFrames:sprites.roll.naturalWidth/64,obstacleAssets:Object.fromEntries(Object.entries(obstacleSprites).map(([k,v])=>[k,{loaded:v.complete&&v.naturalWidth>0,width:v.naturalWidth,height:v.naturalHeight}])),playerAnimation:player.anim,playerFrame:player.frame,passed,lampColor:currentLampColor(),lampStage:Math.floor(passed/15)%4,assetsReady:assetsLoaded,obstacleDisplay:{computer:{width:46,height:41.4},lamp:{width:69,height:23}},collision:{computer:{width:36,height:32},lamp:{width:63,height:16}}});\nprepareBackground();render();\n})();\n<\/script>\n<\/body>\n<\/html>";
+
+        // ===== GALERIA DA PÁGINA DESIGN =====
+        // Para adicionar uma imagem: coloque o arquivo na pasta "imagens" e acrescente uma linha aqui.
+        // (as duas abaixo são só exemplos, troque pelas suas)
+        const designImages = [
+            { src: 'imagens/design1.jpg', title: 'Cybermodel N 2°' },
+            { src: 'imagens/extraidas/imagem-030.webp', title: 'Paul Pogba' },
+            { src: 'imagens/design3.jpg', title: 'New Ideas' },
+            { src: 'imagens/design4.jpg', title: 'Alexis Sanchez #7' },
+            { src: 'imagens/extraidas/imagem-031.webp', title: 'Lamine Yamal — Colagem' },
+            { src: 'imagens/extraidas/imagem-032.webp', title: 'Daft Punk — Turnê' }
+        ];
+
+        const designImagesExtra = [
+            { src: 'imagens/design-extra-2.jpg', title: 'Cowboy Bebop' },
+            { src: 'imagens/design-extra-3.jpg', title: 'Granulado HQ' },
+            { src: 'imagens/design-extra-4.jpg', title: 'Night Party' },
+            { src: 'imagens/design-extra-5.png', title: 'Nike x Jordan' },
+            { src: 'imagens/design2.jpg', title: 'Lakers - Kobe Bryant' },
+            { src: 'imagens/extraidas/imagem-033.webp', title: 'Ronaldo — Joga Bonito' },
+            { src: 'imagens/design-extra-1.jpg', title: 'Civil Rights' }
+        ];
+
+        const statusNames = {
+            home: "Tela Inicial",
+            design: "Página: Design",
+            video: "Página: Vídeos",
+            uiux: "Página: UX/UI Design",
+            fotografia: "Página: Fotografia"
+        };
+
+        const brechoImages = [
+            { src: 'imagens/fotografia-01.jpg', title: 'Brechó 1' },
+            { src: 'imagens/fotografia-02.jpg', title: 'Brechó 2' },
+            { src: 'imagens/fotografia-03.jpg', title: 'Brechó 3' },
+            { src: 'imagens/fotografia-04.jpg', title: 'Brechó 4' },
+            { src: 'imagens/brecho-05.jpg', title: 'Brechó 5' },
+            { src: 'imagens/brecho-06.jpg', title: 'Brechó 6' },
+            { src: 'imagens/brecho-07.jpg', title: 'Brechó 7' }
+        ];
+
+        const hamburgueriaImages = [
+            { src: 'imagens/hamburgueria-anexo.png', title: 'Hamburgueria — sanduíches' },
+            { src: 'imagens/fotografia-04.jpg', title: 'Hamburgueria 4' },
+            { src: 'imagens/fotografia-05.jpg', title: 'Hamburgueria 5' },
+            { src: 'imagens/fotografia-06.jpg', title: 'Hamburgueria 6' },
+            { src: 'imagens/fotografia-07.jpg', title: 'Hamburgueria 7' },
+            { src: 'imagens/fotografia-08.jpg', title: 'Hamburgueria 8' },
+            { src: 'imagens/fotografia-10.png', title: 'Hamburgueria 10' },
+            { src: 'imagens/fotografia-11.png', title: 'Hamburgueria 11' },
+            { src: 'imagens/extraidas/imagem-034.jpg', title: 'Hamburgueria — lanche na praça' },
+            { src: 'imagens/extraidas/imagem-035.jpg', title: 'Hamburgueria — lanches e fritas' },
+            { src: 'imagens/extraidas/imagem-036.jpg', title: 'Hamburgueria — close do sanduíche' },
+            { src: 'imagens/extraidas/imagem-037.jpg', title: 'Hamburgueria — embalagens' },
+            { src: 'imagens/extraidas/imagem-038.jpg', title: 'Hamburgueria — identidade visual' }
+        ];
+
+        let activePhotoFolderImages = [];
+
+        // ===== VÍDEOS ORGANIZADOS POR PASTAS =====
+        const videoFolders = {
+            edits: {
+                title: 'Edits',
+                videos: [
+                    { id: 'xqyrtsAN06I', title: 'Edit 1' },
+                    { id: 'ZScUOKE_0uw', title: 'Edit 2' },
+                    { id: '-i-47_hjpD0', title: 'Edit 3' }
+                ]
+            },
+            social: {
+                title: 'Social Media',
+                videos: [
+                    { id: 'YAhJaCOHhHY', title: 'Social Media 1' },
+                    { id: 'VZePkjmeXzs', title: 'Social Media 2' },
+                    { id: 'nM_u07D8f1c', title: 'Social Media 3' }
+                ]
+            },
+            ia: {
+                title: 'Vídeos de IA',
+                videos: [
+                    { id: '0Z01mK6yzQU', title: 'Vídeo de IA' }
+                ]
+            }
+        };
+
+        function openVideoFolder(folderName) {
+            const folder = videoFolders[folderName];
+            if (!folder) return;
+            document.getElementById('video-folder-title').textContent = folder.title;
+            const videoGrid = document.getElementById('video-folder-grid');
+            const isSingleAIVideo = folderName === 'ia';
+            videoGrid.className = isSingleAIVideo
+                ? 'flex-1 overflow-y-auto p-3 sm:p-4 flex items-center justify-center'
+                : 'flex-1 overflow-y-auto p-3 sm:p-4 grid grid-cols-1 md:grid-cols-2 gap-4';
+            videoGrid.innerHTML = folder.videos.map(video => `
+                <div class="win98-box p-1 flex flex-col ${isSingleAIVideo ? 'w-full max-w-3xl mx-auto' : ''}">
+                    <iframe
+                        class="w-full aspect-video bg-black"
+                        src="https://www.youtube.com/embed/${video.id}?enablejsapi=1"
+                        title="${video.title}"
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            `).join('');
+            document.getElementById('video-folder-modal').classList.remove('hidden');
+        }
+
+        function closeVideoFolder() {
+            const modal = document.getElementById('video-folder-modal');
+            modal.querySelectorAll('iframe').forEach(frame => frame.removeAttribute('src'));
+            document.getElementById('video-folder-grid').innerHTML = '';
+            modal.classList.add('hidden');
+        }
+
+        function renderGallery() {
+            const gallery = document.getElementById('design-gallery');
+            const folders = document.getElementById('design-folders');
+            gallery.innerHTML = designImages.map((img, i) => `
+                <button type="button" onclick="openLightbox(${i})" class="win98-box design-thumb cursor-zoom-in transition hover:-translate-y-1">
+                    <img src="${img.src}" alt="${img.title}" draggable="false" loading="lazy" />
+                </button>`).join('');
+            folders.innerHTML = `
+                <button type="button" onclick="openIdVisualModal()" class="retro-icon-btn design-folder-button cursor-pointer select-none">
+                    <img src="directory_closed-3.png" alt="Pasta ID Visual" class="pixel-img drop-shadow-[0_6px_8px_rgba(0,0,0,0.7)]" draggable="false" />
+                    <span class="icon-label mt-1 text-white font-bold text-xs text-center tracking-wide">ID Visual</span>
+                </button>
+                <button type="button" onclick="openFolderModal()" class="retro-icon-btn design-folder-button cursor-pointer select-none">
+                    <img src="directory_closed-3.png" alt="Pasta Ver mais" class="pixel-img drop-shadow-[0_6px_8px_rgba(0,0,0,0.7)]" draggable="false" />
+                    <span class="icon-label mt-1 text-white font-bold text-xs text-center tracking-wide">Ver mais</span>
+                </button>`;
+        }
+
+        function openIdVisualModal() {
+            document.getElementById('idvisual-modal').classList.remove('hidden');
+        }
+
+        function openIpModal() {
+            document.getElementById('ip-modal').classList.remove('hidden');
+        }
+        function openBanrisulModal() {
+            document.getElementById('banrisul-modal').classList.remove('hidden');
+        }
+
+        function openFolderModal() {
+            const grid = document.getElementById('folder-modal-grid');
+            grid.innerHTML = designImagesExtra.map((img, i) => `
+                <button onclick="openLightboxExtra(${i})" class="win98-box p-1 cursor-zoom-in transition hover:-translate-y-1">
+                    <img src="${img.src}" alt="${img.title}" class="block w-full aspect-square object-cover" draggable="false" />
+                </button>`).join('');
+            document.getElementById('folder-modal').classList.remove('hidden');
+        }
+        function closeFolderModal() {
+            document.getElementById('folder-modal').classList.add('hidden');
+        }
+        function openLightboxExtra(i) {
+            const lb = document.getElementById('lightbox');
+            const im = document.getElementById('lightbox-img');
+            im.src = designImagesExtra[i].src;
+            im.alt = designImagesExtra[i].title;
+            lb.classList.remove('hidden');
+        }
+
+        function openLightboxSrc(src, alt) {
+            const lb = document.getElementById('lightbox');
+            const im = document.getElementById('lightbox-img');
+            im.src = src;
+            im.alt = alt;
+            lb.classList.remove('hidden');
+        }
+
+        function openPhotoFolder(folderName) {
+            const folders = {
+                brecho: { title: 'Brechó', images: brechoImages },
+                hamburgueria: { title: 'Hamburgueria', images: hamburgueriaImages }
+            };
+            const folder = folders[folderName];
+            if (!folder) return;
+            activePhotoFolderImages = folder.images;
+            document.getElementById('photo-folder-title').textContent = folder.title;
+            document.getElementById('photo-folder-grid').innerHTML = folder.images.map((img, i) => `
+                <button type="button" onclick="openPhotoFolderLightbox(${i})" class="win98-box p-1 cursor-zoom-in transition hover:-translate-y-1">
+                    <img src="${img.src}" alt="${img.title}" class="block w-full aspect-square object-cover" draggable="false" />
+                </button>`).join('');
+            document.getElementById('photo-folder-modal').classList.remove('hidden');
+        }
+
+        function closePhotoFolder() {
+            document.getElementById('photo-folder-modal').classList.add('hidden');
+        }
+
+        function openPhotoFolderLightbox(i) {
+            const img = activePhotoFolderImages[i];
+            if (!img) return;
+            openLightboxSrc(img.src, img.title);
+        }
+
+        function openLightbox(i) {
+            const lb = document.getElementById('lightbox');
+            const im = document.getElementById('lightbox-img');
+            im.src = designImages[i].src;
+            im.alt = designImages[i].title;
+            lb.classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+        }
+
+        function navigateTo(targetPage) {
+            // Fecha e descarrega os vídeos ao sair da seção Vídeos.
+            if (targetPage !== 'video') closeVideoFolder();
+
+            if (!Object.prototype.hasOwnProperty.call(statusNames, targetPage)) return;
+
+            // O vídeo só carrega enquanto a página Vídeos está aberta.
+            const videoFrame = document.querySelector('#page-video iframe');
+            if (videoFrame) {
+                if (targetPage === 'video') {
+                    if (!videoFrame.getAttribute('src')) {
+                        videoFrame.setAttribute('src', videoFrame.dataset.videoSrc);
+                    }
+                } else {
+                    videoFrame.removeAttribute('src');
+                }
+            }
+
+            Object.keys(statusNames).forEach(p => {
+                const el = document.getElementById(`page-${p}`);
+                if (!el) return;
+                el.classList.toggle('page-hidden', p !== targetPage);
+                el.setAttribute('aria-hidden', p !== targetPage ? 'true' : 'false');
+            });
+            document.title = `Pedro Delvaux — ${statusNames[targetPage]}`;
+        }
+
+        function openGamesModal() {
+            const modal = document.getElementById('games-modal');
+            const frame = document.getElementById('games-frame');
+            if (!modal || !frame) return;
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            // O jogo fica embutido neste HTML; não depende de uma pasta externa.
+            if (!frame.getAttribute('srcdoc')) frame.srcdoc = OFFICE_RUN_HTML;
+            document.body.style.overflow = 'hidden';
+            const closeButton = modal.querySelector('.games-close');
+            if (closeButton) closeButton.focus({ preventScroll: true });
+        }
+
+        function closeGamesModal() {
+            const modal = document.getElementById('games-modal');
+            const frame = document.getElementById('games-frame');
+            if (!modal || !frame) return;
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            frame.removeAttribute('src');
+            frame.removeAttribute('srcdoc');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Escape') return;
+            const games = document.getElementById('games-modal');
+            if (games && games.classList.contains('open')) return; // Fechar Games somente pelo X.
+            const lb = document.getElementById('lightbox');
+            const fm = document.getElementById('folder-modal');
+            const pfm = document.getElementById('photo-folder-modal');
+            const vfm = document.getElementById('video-folder-modal');
+            if (!lb.classList.contains('hidden')) closeLightbox();
+            else if (!vfm.classList.contains('hidden')) closeVideoFolder();
+            else if (!pfm.classList.contains('hidden')) closePhotoFolder();
+            else if (!fm.classList.contains('hidden')) closeFolderModal();
+            else navigateTo('home');
+        });
+        renderGallery();
+    </script>
+
+<script>
+(() => {
+    const win = document.getElementById('main-portfolio-window');
+    if (!win) return;
+    const bar = win.querySelector('.bg-\\[\\#000080\\]');
+    if (!bar) return;
+    let dragging = false, startX = 0, startY = 0, originX = 0, originY = 0;
+    let offsetX = 0, offsetY = 0;
+    bar.style.cursor = 'move';
+    bar.style.touchAction = 'none';
+    bar.addEventListener('pointerdown', (event) => {
+        if (event.target.closest('button')) return;
+        dragging = true;
+        startX = event.clientX; startY = event.clientY;
+        originX = offsetX; originY = offsetY;
+        bar.setPointerCapture(event.pointerId);
+        event.preventDefault();
+    });
+    bar.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        offsetX = originX + event.clientX - startX;
+        offsetY = originY + event.clientY - startY;
+        const rect = win.getBoundingClientRect();
+        const margin = 8;
+        const minX = margin - rect.left + offsetX;
+        const maxX = window.innerWidth - margin - rect.right + offsetX;
+        const minY = margin - rect.top + offsetY;
+        const maxY = window.innerHeight - margin - rect.bottom + offsetY;
+        offsetX = Math.min(Math.max(offsetX, minX), maxX);
+        offsetY = Math.min(Math.max(offsetY, minY), maxY);
+        win.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+    });
+    const stop = () => { dragging = false; };
+    bar.addEventListener('pointerup', stop);
+    bar.addEventListener('pointercancel', stop);
+})();
+</script>
+
+<script>
+(() => {
+  'use strict';
+  const pairs = [
+    ['Portfólio Retro 98', 'Retro 98 Portfolio'],
+    ['Vídeos', 'Videos'], ['Fotografia', 'Photography'], ['Games', 'Games', 'Jogos'],
+    ['Portfólio', 'Portfolio'], ['Publicitário e UX/UI Designer.', 'Advertising Professional & UX/UI Designer.'],
+    ['Disponível / Sociais', 'Available / Socials'], ['Email', 'Email'], ['Sociais', 'Socials'],
+    ['Sobre', 'About'], ['My Work', 'My Work', 'Meus trabalhos'],
+    ['Social Media', 'Social Media', 'Redes sociais'], ['Edits', 'Edits', 'Edições'],
+    ['Vídeos de IA', 'AI Videos'], ['Brechó', 'Thrift Shop'], ['Hamburgueria', 'Burger Shop'],
+    ['ID Visual', 'Visual Identity'], ['Bridge-It', 'Bridge-It'],
+    ['Abrir PDF em nova aba', 'Open PDF in a new tab'],
+    ['Este site também foi criado por mim', 'I also designed this website.'],
+    ['acesse aqui', 'visit here'],
+    ['Página interna do Banrisul Corretora de Seguros', 'Banrisul Insurance Brokerage internal page'],
+    ['Antes', 'Before'], ['Depois', 'After'], ['Ver mais', 'See more'],
+    ['Tela Inicial', 'Home'], ['Página: Design', 'Page: Design'], ['Página: Vídeos', 'Page: Videos'],
+    ['Página: UX/UI Design', 'Page: UX/UI Design'], ['Página: Fotografia', 'Page: Photography'],
+    ['Pasta Edits', 'Edits folder', 'Pasta Edições'], ['Pasta Social Media', 'Social media folder', 'Pasta de Redes Sociais'],
+    ['Pasta Redes sociais', 'Social media folder'], ['Pasta Vídeos de IA', 'AI videos folder', 'Pasta de vídeos de IA'],
+    ['Pasta Brechó', 'Thrift Shop folder'], ['Pasta Hamburgueria', 'Burger Shop folder'],
+    ['Pasta ID Visual', 'Visual Identity folder', 'Pasta de Identidade Visual'], ['Pasta Ver mais', 'See more folder'],
+    ['Abrir Design', 'Open Design'], ['Abrir Vídeos', 'Open Videos'],
+    ['Abrir UX/UI Design', 'Open UX/UI Design'], ['Abrir Fotografia', 'Open Photography'],
+    ['Social Media 1', 'Social Media 1', 'Redes sociais 1'],
+    ['Social Media 2', 'Social Media 2', 'Redes sociais 2'],
+    ['Social Media 3', 'Social Media 3', 'Redes sociais 3'],
+    ['Vídeo de IA', 'AI Video'], ['Outubro Rosa', 'Pink October'],
+    ['Granulado HQ', 'Comic Book Grain'], ['New Ideas', 'New Ideas', 'Novas Ideias'],
+    ['Night Party', 'Night Party', 'Festa Noturna'], ['Civil Rights', 'Civil Rights', 'Direitos Civis'],
+    ['Lamine Yamal — Colagem', 'Lamine Yamal — Collage'],
+    ['Daft Punk — Turnê', 'Daft Punk — Tour'],
+    ['Hamburgueria — sanduíches', 'Burger Shop — sandwiches'],
+    ['Hamburgueria — lanche na praça', 'Burger Shop — outdoor snack'],
+    ['Hamburgueria — lanches e fritas', 'Burger Shop — burgers and fries'],
+    ['Hamburgueria — close do sanduíche', 'Burger Shop — sandwich close-up'],
+    ['Hamburgueria — embalagens', 'Burger Shop — packaging'],
+    ['Hamburgueria — identidade visual', 'Burger Shop — visual identity'],
+    ['Hamburgueria 4', 'Burger Shop 4'], ['Hamburgueria 5', 'Burger Shop 5'],
+    ['Hamburgueria 6', 'Burger Shop 6'], ['Hamburgueria 7', 'Burger Shop 7'],
+    ['Hamburgueria 8', 'Burger Shop 8'], ['Hamburgueria 10', 'Burger Shop 10'], ['Hamburgueria 11', 'Burger Shop 11'],
+    ['Brechó 1', 'Thrift Shop 1'], ['Brechó 2', 'Thrift Shop 2'],
+    ['Brechó 3', 'Thrift Shop 3'], ['Brechó 4', 'Thrift Shop 4'],
+    ['Brechó 5', 'Thrift Shop 5'], ['Brechó 6', 'Thrift Shop 6'], ['Brechó 7', 'Thrift Shop 7'],
+    ['Português (Brasil)', 'Portuguese (Brazil)'], ['English (United States)', 'English (United States)'],
+    ['Paisagem surrealista', 'Surreal landscape'], ['Retrato em preto e branco com estrela vermelha', 'Black-and-white portrait with a red star'],
+    ['Pasta', 'Folder'], ['Abrir Games', 'Open Games'], ['Abrir UI/UX', 'Open UI/UX'],
+    ['Voltar', 'Back'], ['Fechar página', 'Close page'], ['Fechar vídeos', 'Close videos'],
+    ['Fechar imagem', 'Close image'], ['Fechar Games', 'Close Games']
+  ];
+  const lookup = Object.create(null);
+  pairs.forEach(([pt, en, ptAlias]) => {
+    lookup[pt] = { 'pt-BR': ptAlias || pt, 'en-US': en };
+    lookup[en] = { 'pt-BR': ptAlias || pt, 'en-US': en };
+    if (ptAlias) lookup[ptAlias] = { 'pt-BR': ptAlias, 'en-US': en };
+  });
+  const paragraphs = [
+    ['Minha trajetória na comunicação começou fora do Brasil. Enquanto cursava Direito na Universidade de Lisboa, em Portugal, descobri que meu verdadeiro interesse estava na comunicação. De volta ao Brasil, decidi mergulhar de vez nesse universo e comecei a estudar Publicidade e Propaganda.',
+     'My journey in communications began outside Brazil. While studying Law at the University of Lisbon, in Portugal, I discovered that my true interest was communication. Back in Brazil, I decided to fully pursue this field and began studying Advertising.'],
+    ['Hoje, já tive experiências práticas que cobrem praticamente toda a jornada digital de uma marca: atuo com copywriting, UX/UI design, SEO, edição de vídeo, motion graphics, identidade visual e estratégia de conteúdo, além de ter vivido o ritmo do marketing corporativo e análise de dados. Também levo essa visão para projetos internacionais de branding e web e para a criação de conteúdo digital.',
+     'Today, I have gained hands-on experience across almost every stage of a brand’s digital journey: I work with copywriting, UX/UI design, SEO, video editing, motion graphics, visual identity, and content strategy, and I have also experienced the pace of corporate marketing and data analysis. I bring this perspective to international branding and web projects, as well as digital content creation.'],
+    ['Sigo em constante atualização, acompanhando tendências, ferramentas e comportamentos de consumo para entregar uma comunicação estratégica, criativa e orientada a resultados reais para cada cliente.',
+     'I keep learning and evolving, following trends, tools, and consumer behavior to deliver strategic, creative communication focused on real results for every client.']
+  ];
+  paragraphs.forEach(([pt, en]) => { lookup[pt] = { 'pt-BR': pt, 'en-US': en }; lookup[en] = { 'pt-BR': pt, 'en-US': en }; });
+
+  const originalText = new WeakMap();
+  const originalAttrs = new WeakMap();
+  const normalize = value => String(value || '').trim().replace(/\s+/g, ' ');
+  let currentLanguage = 'pt-BR';
+  function translateTextNode(node) {
+    if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+    const raw = originalText.get(node);
+    const key = normalize(raw);
+    let translated = lookup[key]?.[currentLanguage];
+    if (translated === undefined) {
+      translated = key;
+      const keys = Object.keys(lookup).sort((a, b) => b.length - a.length);
+      for (const source of keys) {
+        if (!source || !translated.includes(source)) continue;
+        const replacement = lookup[source]?.[currentLanguage];
+        if (replacement !== undefined) translated = translated.split(source).join(replacement);
+      }
+      if (translated === key) return;
+    }
+    const lead = raw.match(/^\s*/)?.[0] || '';
+    const trail = raw.match(/\s*$/)?.[0] || '';
+    const next = lead + translated + trail;
+    if (node.nodeValue !== next) node.nodeValue = next;
+  }
+  function translateAttributes(root) {
+    root.querySelectorAll?.('*').forEach(el => {
+      ['alt', 'title', 'aria-label', 'placeholder'].forEach(attr => {
+        if (!el.hasAttribute(attr)) return;
+        let saved = originalAttrs.get(el);
+        if (!saved) { saved = Object.create(null); originalAttrs.set(el, saved); }
+        if (!(attr in saved)) saved[attr] = el.getAttribute(attr);
+        const key = normalize(saved[attr]);
+        const translated = lookup[key]?.[currentLanguage];
+        if (translated !== undefined && el.getAttribute(attr) !== translated) el.setAttribute(attr, translated);
+      });
+    });
+  }
+  function translateDocument() {
+    document.documentElement.lang = currentLanguage;
+    const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        if (node.parentElement?.closest('script,style,noscript')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    let node;
+    while ((node = walker.nextNode())) translateTextNode(node);
+    translateAttributes(document);
+    let pageTitle = document.title;
+    for (const [source, variants] of Object.entries(lookup)) {
+      if (pageTitle.includes(source) && variants[currentLanguage] !== undefined) {
+        pageTitle = pageTitle.split(source).join(variants[currentLanguage]);
+      }
+    }
+    if (document.title !== pageTitle) document.title = pageTitle;
+    const frame = document.getElementById('games-frame');
+    if (frame?.contentWindow) {
+      frame.contentWindow.postMessage({ type: 'portfolio-language', language: currentLanguage }, '*');
+    }
+    document.getElementById('language-pt')?.classList.toggle('is-active', currentLanguage === 'pt-BR');
+    document.getElementById('language-en')?.classList.toggle('is-active', currentLanguage === 'en-US');
+    document.getElementById('language-pt')?.setAttribute('aria-pressed', currentLanguage === 'pt-BR' ? 'true' : 'false');
+    document.getElementById('language-en')?.setAttribute('aria-pressed', currentLanguage === 'en-US' ? 'true' : 'false');
+  }
+  function setLanguage(language) {
+    if (!lookup || !['pt-BR', 'en-US'].includes(language)) return;
+    currentLanguage = language;
+    translateDocument();
+  }
+  document.getElementById('language-pt')?.addEventListener('click', () => setLanguage('pt-BR'));
+  document.getElementById('language-en')?.addEventListener('click', () => setLanguage('en-US'));
+  const observer = new MutationObserver(records => {
+    for (const record of records) {
+      record.addedNodes.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) translateTextNode(node);
+        else if (node.nodeType === Node.ELEMENT_NODE) {
+          const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+          let textNode;
+          while ((textNode = walker.nextNode())) translateTextNode(textNode);
+          translateAttributes(node);
+        }
+      });
+      if (record.type === 'characterData') translateTextNode(record.target);
+    }
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  // Português do Brasil é sempre o idioma inicial ao abrir/recarregar o site.
+  setLanguage('pt-BR');
+  const gameFrame = document.getElementById('games-frame');
+  if (gameFrame) gameFrame.addEventListener('load', () => {
+    gameFrame.contentWindow?.postMessage({ type: 'portfolio-language', language: currentLanguage }, '*');
+  });
+})();
+</script>
+
 </body>
 </html>
