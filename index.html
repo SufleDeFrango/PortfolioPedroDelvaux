@@ -176,7 +176,7 @@
         .design-gallery-grid .design-thumb img {
             display: block;
             width: 100%;
-            aspect-ratio: 1 / 1;
+            aspect-ratio: 1 / 0.82;
             object-fit: cover;
         }
         .design-folder-row {
@@ -744,7 +744,8 @@
             { src: 'imagens/design3.jpg', title: 'New Ideas' },
             { src: 'imagens/design4.jpg', title: 'Alexis Sanchez #7' },
             { src: 'imagens/imagem-031.webp', title: 'Lamine Yamal — Colagem' },
-            { src: 'imagens/imagem-032.webp', title: 'Daft Punk — Turnê' }
+            { src: 'imagens/imagem-032.webp', title: 'Daft Punk — Turnê' },
+            { src: 'imagens/imagem-039.png', title: 'Endrick — Real Madrid' }
         ];
 
         const designImagesExtra = [
@@ -792,6 +793,19 @@
         ];
 
         let activePhotoFolderImages = [];
+        let activeLightboxImages = [];
+        let activeLightboxIndex = 0;
+
+        function showLightboxImage(index) {
+            if (!activeLightboxImages.length) return;
+            activeLightboxIndex = (index + activeLightboxImages.length) % activeLightboxImages.length;
+            const img = activeLightboxImages[activeLightboxIndex];
+            const lb = document.getElementById('lightbox');
+            const im = document.getElementById('lightbox-img');
+            im.src = img.src;
+            im.alt = img.title;
+            lb.classList.remove('hidden');
+        }
 
         // ===== VÍDEOS ORGANIZADOS POR PASTAS =====
         const videoFolders = {
@@ -892,19 +906,13 @@
             document.getElementById('folder-modal').classList.add('hidden');
         }
         function openLightboxExtra(i) {
-            const lb = document.getElementById('lightbox');
-            const im = document.getElementById('lightbox-img');
-            im.src = designImagesExtra[i].src;
-            im.alt = designImagesExtra[i].title;
-            lb.classList.remove('hidden');
+            activeLightboxImages = designImagesExtra;
+            showLightboxImage(i);
         }
 
         function openLightboxSrc(src, alt) {
-            const lb = document.getElementById('lightbox');
-            const im = document.getElementById('lightbox-img');
-            im.src = src;
-            im.alt = alt;
-            lb.classList.remove('hidden');
+            activeLightboxImages = [{ src, title: alt }];
+            showLightboxImage(0);
         }
 
         function openPhotoFolder(folderName) {
@@ -934,14 +942,13 @@
         }
 
         function openLightbox(i) {
-            const lb = document.getElementById('lightbox');
-            const im = document.getElementById('lightbox-img');
-            im.src = designImages[i].src;
-            im.alt = designImages[i].title;
-            lb.classList.remove('hidden');
+            activeLightboxImages = designImages;
+            showLightboxImage(i);
         }
         function closeLightbox() {
             document.getElementById('lightbox').classList.add('hidden');
+            activeLightboxImages = [];
+            activeLightboxIndex = 0;
         }
 
         function navigateTo(targetPage) {
@@ -996,14 +1003,26 @@
         }
 
         document.addEventListener('keydown', e => {
+            const lb = document.getElementById('lightbox');
+            if (lb && !lb.classList.contains('hidden')) {
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    showLightboxImage(activeLightboxIndex + 1);
+                    return;
+                }
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    showLightboxImage(activeLightboxIndex - 1);
+                    return;
+                }
+            }
             if (e.key !== 'Escape') return;
             const games = document.getElementById('games-modal');
             if (games && games.classList.contains('open')) return; // Fechar Games somente pelo X.
-            const lb = document.getElementById('lightbox');
             const fm = document.getElementById('folder-modal');
             const pfm = document.getElementById('photo-folder-modal');
             const vfm = document.getElementById('video-folder-modal');
-            if (!lb.classList.contains('hidden')) closeLightbox();
+            if (lb && !lb.classList.contains('hidden')) closeLightbox();
             else if (!vfm.classList.contains('hidden')) closeVideoFolder();
             else if (!pfm.classList.contains('hidden')) closePhotoFolder();
             else if (!fm.classList.contains('hidden')) closeFolderModal();
